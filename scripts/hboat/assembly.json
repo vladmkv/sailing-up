@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-20",
+  "scope": "Selected manual readings, page 1 of each IHA plan. Millimetres unless specified. Historical plans, not a certification. See drawings.json for the hull, keel and grid.",
+  "A2.1": {
+    "url": "https://h-boat.org/files/data/documents-rules/drawings/A-2-1-General-arrangement.pdf",
+    "labels": {"cockpit_half_width":330,"seat_above_sole":380,"sole_above_KVL":100,"rudder_stock_diameter":25,"window_acrylic":6,"cabin_aft_angle_deg":10,"forward_hatch_slope_length":420,"bulkhead_ply":12,"step":165,"teak":16,"keel_bolts":"M16","other_plan_labels":[883,803,320,240,450,1120,300,140],"forward_shroud_limits":[2850,3250]},
+    "notes":"Window shape free. Sliding hatch, handrails, forehatch, tiller. Not modelling interior or individual cockpit fittings.",
+    "photo": "https://yse.de/wp-content/uploads/2024/04/cache_24882129887f52.jpg"
+  },
+  "A3.2": {
+    "url":"https://h-boat.org/files/data/documents-rules/drawings/A-3-2-Spars.pdf",
+    "mast_approx":9400,"mast_min_section":[115,80],"boom_min_section":[75,60],"minimum_kg_per_m":[2.2,1.25],
+    "bands":8700,"forestay_above_lower_band":7050,"lower_band_above_step":550,"lower_band_tolerance":5,"lower_shroud":3520,"lower_shroud_tolerance":[-200,100],
+    "spreader_min":700,"swing_limits_deg":[5,35],"pole_eye_above_band":950,"pole_eye_tolerance":30,
+    "boom_mark":3000,"boom_other_approx":[400,800],"mast_adjustment":40,"cg_min":3850,
+    "wires":{"shroud":4,"main_halyard":4,"backstay":3},
+    "pole_conflict":"English label 2415; Finnish/Swedish 2400 and A4.1 max 2400. Use 2400."
+  },
+  "A3.3": {
+    "url":"https://h-boat.org/files/data/documents-rules/drawings/A-3-3-Rudder.pdf",
+    "depth_from_KVL":1040,"below_VL5":890,"stock_diameter":25,"tube_min":350,"trailing_edge_min":4,
+    "tip_labels":[162,114,171],"corner_radius":50,"other_labels":[160,171,30,80,15],"gap":[2,3],"stainless_strip":[6,30],
+    "notes":"Stock vertical on A2.1. Interpret tip chord as 162+114, aft edge 447 aft of axis. Actual blade section and stock station approximated."
+  },
+  "A4.1": {
+    "url":"https://h-boat.org/files/data/documents-rules/drawings/A-4-1-Sail-Plan.pdf",
+    "luff_between_marks":8700,"foot_from_aft_face":3000,"leech_label":9160,"max_head":[120,120],"max_half_width":1900,"max_three_quarter_width":1100,
+    "batten_pocket_max":850,"batten_label":800,"battens":"equally spaced",
+    "step_above_KVL":1050,"step_tolerance":10,"lower_band":550,"foretriangle_base":2400,"forestay_diameter":4,"backstay_diameter":3,
+    "pole_max":2400,"spinnaker_edge_max":7300,"spinnaker_half_width":[2600,2700],"spinnaker_half_foot_max":2400,"radius_label":3500,
+    "notes":"Spinnaker edge shown under 5 kg stretch, no headboard. Do not equate the projected or curved area to measured sailcloth area. Jib outline not dimensioned here.",
+    "other_labels":{"spinnaker_halyard":[80,150],"insignia":[440,300,270,140,90,50]}
+  },
+  "standing_rig_check_mm": {
+    "source":"https://h-boat.org/files/data/documents-rules/hbt_cr_20220805.pdf#page=7",
+    "pages":[7,8],
+    "class_rules_2022": {
+      "3.5.2.7":{"band_min_width":10,"band1_upper_above_reference":[545,555],"band2_lower_above_band1_upper":[7040,7050],"band3_lower_above_band1_upper_max":8700},
+      "3.5.2.9":{"backstay_min_diameter":3,"other_min_diameter":4,"backstay_min_length_with_terminals":9500},
+      "3.5.2.10":{"cap_max_distance_from_band2_lower":100},
+      "3.5.2.11":{"lower_above_band1_upper":[3320,3620]},
+      "3.5.2.12":{"forestay_below_band2_lower":[0,100]},
+      "3.5.2.14":{"forestay_forward_of_station8":[1575,1585],"datum":"Forestay centreline at deck for this non-furling model"},
+      "3.5.2.15":{"max_inboard_from_sheer":75,"radial_from_forestay_at_deck":[2850,3250]},
+      "3.5.2.16":{"spinnaker_halyard_max_above_band2_lower":100,"max_forward_of_mast_face":60},
+      "3.5.2.17":{"spreader_min_from_mast_face_to_shroud":700,"spreader_centre_above_lower_attachment":"greater than 0, at most 200"}
+    },
+    "first_model_only": {
+      "units":"mm, no measurements of a real boat. Both sides mirror. Deck crossings from extended wire centre lines, transverse distance to hull rim at same Y.",
+      "cap":{"inboard":126.47,"radial_xy":2934.66,"radial_3d":2938.26,"endpoint_above_deck":0.05},
+      "lower":{"inboard":138.88,"radial_xy":3049.34,"radial_3d":3052.93,"endpoint_above_deck":2.50},
+      "station8_y":1890,"forestay_y":3380,"forestay_forward_of_station8":1490,
+      "spreader_face_to_tip":771.4,"spreader_root_above_lower":0,
+      "band1_upper_z":1612,"band2_lower_z":8638,"cap_z":8650,"lower_z":5120,
+      "comment":"No separate tang or chainplate objects. Wires use 9 mm display diameter. Band edges are not band centres. The model places cap 120 mm forward of lower; order and spacing not verified on a particular boat.",
+      "photo":"https://yse.de/wp-content/uploads/2024/04/cache_24882129827f52.jpg"
+    }
+  },
+  "owner_references_2026_12_21": {
+    "status":"Community observations, not class requirements or measurements of our boat.",
+    "thread":"https://www.h-vene.net/hfoorumi/viewtopic.php?f=9&t=597",
+    "p4231":"Both orders observed, cap forward more common. Five possible attachment positions across about 100-150 mm on one boat, not a measured shroud separation.",
+    "p4358":"Helsinki Regatta observer reported cap on forward fitting, with uncertainty.",
+    "p4365":"1989 Artekno owner reported jib leech contact with lower shroud forward.",
+    "p9525":"Owner interpreted Groop drawings as cap forward and lower aft. Secondary evidence only.",
+    "trim":"https://h-vene.net/hwiki/index.php/Maston_trimmaus",
+    "trim_notes":"Swept spreaders, chainplates aft of mast step, lower shroud below spreader root. Approximate cruising examples: masthead 400 mm aft, intermediate forward bend 50-100 mm during tuning, not final design dimensions.",
+    "forestay":"https://h-vene.net/hwiki/index.php/Etustaagi",
+    "forestay_notes":"One replacement reported as 8060 mm with unspecified endpoints. Later Botnia rig reported as 8340 mm including turnbuckle, mast fitting to deck fitting hole. Not directly interchangeable."
+  },
+  "estimates_m": {
+    "datum":"XYZ metres from frame 5 at design waterline; X starboard, Y forward, Z up. Positions scaled by eye from A2.1 and A4.1, not measured.",
+    "mast_y":0.98,"aft_rake_deg":1.6,"spreader_span_half":0.79,"spreader_sweep":0.18,"chainplates":[0.91,0.59],"stock_y":-2.835,
+    "cabin_aft_forward":[-0.77,1.94],"cockpit_aft":-2.52,"cockpit_outer_half":0.72,"keel_bottom_z":-1.3,
+    "jib_clew":[0.715,0.735,1.13],"jib_leech_hollow":0.086,"sail_draft_fraction":[0.09,0.115],"boom_angles_deg":[10,49],
+    "trim_history":"Initial clew [0.43,0.73,1.14] fouled the spreader; initial 62 degree boom fouled a lower shroud. First spinnaker edge 7.327, half foot 2.407. Retuned to check measured mid-edge girth rather than half the vertical height.",
+    "spinnaker_shape":{"extra_half_span":1.04,"extra_belly":1.25,"forward_curve":0.82,"foot_belly":0.985},
+    "notes":"Interpretations: deck camber from A1.2 centre heights. Cabin corners, coamings, portlights, handrails, rudder foil, lower keel blends, line runs and thicknesses are visual approximations. Static sail shapes, panel seams, battens, pole trim, spinnaker fullness and colours are provisional. Not a load or sail measurement model."
+  }
+}

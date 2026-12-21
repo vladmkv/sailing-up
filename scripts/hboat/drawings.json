@@ -1,0 +1,86 @@
+{
+  "as_of": "2026-12-20",
+  "scope": "Manual scan readings for the bare hull. A1.2 page 1 offsets table including unused cells; selected dimensions from the other sheets, not complete transcriptions of those sheets. Private local reference, not for distribution.",
+  "length_unit": "mm",
+  "drawing_index": "https://h-boat.org/en/documents-rules/drawings",
+  "A1.2": {
+    "url": "https://h-boat.org/files/data/documents-rules/drawings/A-1-2-Sectional-drawing.pdf#page=1&zoom=101,1740,145",
+    "table": "A1.2-offsets.csv",
+    "page": 1,
+    "mark_below_table": "12.8.-74 EB",
+    "format": "Decimal station numbers. Empty means blank, not zero. Parentheses retained as printed. A vertical bar separates competing readings of one cell. A stacked keel-line cell is split in printed order, not assigned to particular surfaces. Read as text before numeric conversion. See uncertainties before using.",
+    "station_range": [-1.5, 11],
+    "station_step": 0.5,
+    "deck_x": "Deck edge half-width at deck_z, not the beam at VL1.",
+    "half_width_columns_at_z": {"VL1":600,"VL2":450,"VL3":300,"VL4":150,"KVL":0,"VL5":-150,"VL6":-300,"VL7":-450,"VL7_25":-487.5,"VL7_5":-525},
+    "height_columns_at_x": {"V0_5_z":150,"V1_z":300,"V1_5_z":450},
+    "height_datum": "Signed height from KVL (design waterline), positive up. deck_z is at the edge; deck_center_z is the separate centre deck column. keel_z_first and keel_z_second are the keel-line column.",
+    "diagonal_convention": "Distances along rays from the centreline. Endpoints below are the working interpretation of the drawing grid, not additional cells.",
+    "diagonal_rays_xz": {"D1":[[0,150],[450,-450]],"D2":[[0,300],[900,-450]],"D3":[[0,450],[1090,-150]],"D4":[[0,600],[1090,150]]},
+    "uncertainties": [
+      {"station":0.5,"field":"keel_z_second","scan":-705,"alternative":-205,"comment":"400% view resembles -705; inconsistent with neighbours. The first shell used -205. Do not use -705 as a hull point without checking its meaning."},
+      {"station":1,"field":"keel_z_first","scan":-156,"comment":"Crowded top line; last digit uncertain."},
+      {"station":1.5,"field":"keel_z_second","scan":-279,"alternative":-273,"comment":"400% reading favours -279. First hull used -273."},
+      {"station":2,"field":"V1_5_z","scan":-126,"superseded_pilot":-120,"comment":"Rechecked at 175%. Full hull uses -126."},
+      {"station":2,"field":"VL1","comment":"600 mm level sits 1 mm above the printed deck edge. Keep in table."},
+      {"station":2.5,"field":"VL6","comment":"74 and 71 overlap or are adjacent. First shell uses 71. No assumption that both are intersections."},
+      {"stations":[0.5,1,2],"fields":["VL5","VL5","VL6"],"comment":"Parenthesized 33, 62, 16 retained. First shell uses them as guides, not certified coordinates."},
+      {"stations":[0.5,1,1.5,2,2.5,3,3.5,6.5,7],"fields":["keel_z_first","keel_z_second"],"comment":"Stacked values are small, some touch grid lines. Treat their physical interpretation and digits as provisional."},
+      {"station":10,"fields":["V1_5_z","deck_x","KVL","keel_z_first"],"comment":"450 mm buttock is 1 mm beyond 449 mm edge. KVL has half-width 5 while keel line is zero. Do not silently collapse the nose."},
+      {"station":10.5,"fields":["VL4","keel_z_first"],"comment":"VL4 prints 0 at +150; keel line reads +156. Both kept."}
+    ]
+  },
+  "A1.1": {
+    "url":"https://h-boat.org/files/data/documents-rules/drawings/A-1-1-Lines-drawing.pdf#page=1",
+    "page":1,
+    "full_station_spacing":630,
+    "waterline_step":150,
+    "transom_angle_degrees":25,
+    "stern_detail_radius":1200,
+    "bow_forward_of_station_10":1040,
+    "bow_height_above_KVL":820,
+    "stem_forward_of_station_10_5":{"VL3":220,"VL2":409,"VL1":557},
+    "KVL_nose_radius_at_10":6,
+    "additional_callouts_to_confirm":{"rudder_area_angle_degrees":12,"aft_detail":[375,130,75],"cabin_top_minimum":400,"forward_detail":[140,260,50]},
+    "comment":"Additional isolated labels are for lookup only. Confirm datums before use."
+  },
+  "A5.1": {
+    "url":"https://h-boat.org/files/data/documents-rules/drawings/A-5-1-Measurement-Plan.pdf#page=1",
+    "page":1,
+    "template_stations":[2,5,8],
+    "template_allowance":8,
+    "longitudinal_checks":{"2_to_5":"1140 + 750 = 1890","5_to_8":"2640 - 750 = 1890"},
+    "comment":"A template edge is not the hull surface."
+  },
+  "A1.3": {
+    "url":"https://h-boat.org/files/data/documents-rules/drawings/A-1-3-Keel.pdf#page=1&zoom=52",
+    "page":1,
+    "material":"cast iron",
+    "density_kg_per_dm3":7.2,
+    "weight_kg":725,
+    "weight_tolerance_kg":10,
+    "VL8_forward_of_station_4":1470,
+    "VL9_forward_of_station_4":1269,
+    "VL8_aft_detail_dimensions":[120,99,62],
+    "VL8_percent_chord_from_nose_to_half_width":{"1.25":13.9,"2.5":21,"5":31.2,"7.5":39.1,"10":45.6,"20":63.5,"30":72.3,"40":75,"50":73,"60":66.3,"70":57.5,"80":41.5,"90":23.2},
+    "nose_radius_reading":4.1,
+    "trailing_detail":{"minimum_thickness":5,"radius":2,"other_labels":[204,55]},
+    "lower_profile_half_width_labels_aft_to_forward":[28,49.7,67.2,80,87.5,90,87,75.3,54.8,47,37.4,25.9],
+    "lower_profile_offsets_from_station_4":[680,780,870],
+    "other_template_labels":[270,580,100,50,92,20],
+    "comment":"Partial. The 1.25 and 7.5 percent readings are from the enlarged leading-edge detail. Confirm radius and small lower profile labels, longitudinal positions and the 99 vs 120 aft datums before building the keel."
+  },
+  "first_shell_not_source": {
+    "generator_relative_to_this_file":"hboat.py",
+    "coordinates":"Blender metres; X starboard, Y forward from station 5, Z up. Y in mm = (station - 5) * 630.",
+    "keel_joint":"Sections 4 through 6 use the VL8 mounting plane at -600 instead of the printed keel-line heights. Assumed chord 1470 + 99 = 1569; ends at Y=-729 and +840. Widths between samples are interpolated.",
+    "other_estimates":"Aft spine and fillets, stem centre at station 10 (-1.5), bow sections after 11, transom clipping, interpolation and fairing. The model is a snapshot and does not automatically import edits to this archive.",
+    "validation":"729 mirrored and centreline model samples within 0.831 mm of the saved shell, including model-derived bottom points. Not a check of every printed cell or independent confirmation of scan accuracy."
+  },
+  "not_yet_transcribed": {
+    "A2.1":"https://h-boat.org/files/data/documents-rules/drawings/A-2-1-General-arrangement.pdf",
+    "A3.2":"https://h-boat.org/files/data/documents-rules/drawings/A-3-2-Spars.pdf",
+    "A3.3":"https://h-boat.org/files/data/documents-rules/drawings/A-3-3-Rudder.pdf",
+    "A4.1":"https://h-boat.org/files/data/documents-rules/drawings/A-4-1-Sail-Plan.pdf"
+  }
+}
