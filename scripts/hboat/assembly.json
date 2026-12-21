@@ -70,7 +70,9 @@
   },
   "estimates_m": {
     "datum":"XYZ metres from frame 5 at design waterline; X starboard, Y forward, Z up. Positions scaled by eye from A2.1 and A4.1, not measured.",
-    "mast_y":0.98,"aft_rake_deg":1.6,"spreader_span_half":0.79,"spreader_sweep":0.18,"chainplates":[0.91,0.59],"stock_y":-2.835,
+    "mast_y":0.98,"aft_rake_deg":1.6,"spreader_span_half":0.79,"spreader_sweep":0.18,"stock_y":-2.835,
+    "chainplate_x":0.99,"chainplate_y_forward":0.59,"chainplate_spacing":0.12,"spreader_above_lower":0.10,
+    "rig_choices":"Model positions within the 2022 rule envelope, not surveyed. Keep spreader height and lower the lower shroud by 100 mm. Use station 8 plus 1580 mm for the forestay, not the estimated mast position plus the foretriangle base.",
     "cabin_aft_forward":[-0.77,1.94],"cockpit_aft":-2.52,"cockpit_outer_half":0.72,"keel_bottom_z":-1.3,
     "jib_clew":[0.715,0.735,1.13],"jib_leech_hollow":0.086,"sail_draft_fraction":[0.09,0.115],"boom_angles_deg":[10,49],
     "trim_history":"Initial clew [0.43,0.73,1.14] fouled the spreader; initial 62 degree boom fouled a lower shroud. First spinnaker edge 7.327, half foot 2.407. Retuned to check measured mid-edge girth rather than half the vertical height.",

@@ -16,9 +16,11 @@ DATA = json.loads((REF / 'assembly.json').read_text())
 RIG, PLAN, EST = DATA['A3.2'], DATA['A4.1'], DATA['estimates_m']
 HULL = HERE / 'hboat.blend'
 STEP = PLAN['step_above_KVL']/1000
-LOW = STEP + RIG['lower_band_above_step']/1000
-HIGH = LOW + RIG['bands']/1000
-HOUNDS = LOW + RIG['forestay_above_lower_band']/1000
+RAKE = radians(EST['aft_rake_deg'])
+LOW = STEP + RIG['lower_band_above_step']/1000*cos(RAKE)
+HIGH = LOW + RIG['bands']/1000*cos(RAKE)
+HOUNDS = LOW + 7.045*cos(RAKE)
+SWITCH = 'Lower shrouds forward'
 WHITE, DECK, NAVY, TEAL = 'f4f2e9', 'd6e1df', '153650', '008c92'
 METAL, DARK, WOOD, RED = 'b8c8cf', '243642', 'ae6632', 'ed5034'
 CLOTH, TAPE, GOLD = 'fffbed', 'b2b8b5', 'ffb136'
@@ -220,7 +222,25 @@ def rudder(scene):
 
 
 def mast(z):
-    return V((0,EST['mast_y']-(z-STEP)*tan(radians(EST['aft_rake_deg'])),z))
+    return V((0,EST['mast_y']-(z-STEP)*tan(RAKE),z))
+
+
+def switched_line(c, control, name, normal, swapped, radius, color):
+    obj = line(c, name, normal, radius, color)
+    obj.shape_key_add(name='Basis')
+    key = obj.shape_key_add(name=SWITCH)
+    for p, xyz in zip(key.data, swapped, strict=True):
+        p.co = xyz
+    # A built-in single-property driver works even with Python auto-execution off.
+    driver = key.driver_add('value').driver
+    driver.type = 'AVERAGE'
+    target = driver.variables.new().targets[0]
+    target.id = control
+    target.data_path = f'["{SWITCH}"]'
+
+
+def adjuster(start, towards):
+    return [start, start + (towards-start).normalized()*.18]
 
 
 def standing(scene,top):
@@ -229,25 +249,39 @@ def standing(scene,top):
     rows=[]
     for z,f in [(STEP,1),(HOUNDS,1),(head,.69)]:
         rows.append([mast(z)+V((.04*f*cos(a),.0575*f*sin(a),0)) for a in np.linspace(0,2*pi,24,endpoint=False)])
-    sheet(c,'Aluminium mast',rows,METAL,True,True)
-    for z in (LOW,HOUNDS,HIGH):
-        line(c,'Band',[mast(z-.012),mast(z+.012)],.059,DARK)
-    foot=EST['mast_y']+PLAN['foretriangle_base']/1000
-    tack=V((0,foot,top(0,foot)))
+    control=sheet(c,'Aluminium mast',rows,METAL,True,True)
+    control[SWITCH] = False
+    control.id_properties_ui(SWITCH).update(description='Swap both deck pairs in both scenes. Off: cap shrouds forward.')
+    # Band 1 is measured at its upper edge, bands 2 and 3 at their lower edges.
+    for z,delta in [(LOW,-.024),(HOUNDS,.024),(HIGH,.024)]:
+        line(c,'Band',[mast(z),mast(z+delta)],.059,DARK)
+    bpy.context.view_layer.update()
+    deck_mesh = scene.objects['Cambered deck']
+
+    def fitting(x,y):
+        hit, point, _, _ = deck_mesh.ray_cast((x,y,2),(0,0,-1))
+        if not hit:
+            raise ValueError(f'No deck beneath rig fitting at {x}, {y}')
+        return point
+
+    tack=fitting(0,(8-5)*.630+1.580)
     stay=mast(HOUNDS)+V((0,.058,0))
     line(c,'Forestay',[tack,stay],.0045,METAL)
     crane=mast(head)+V((0,-.17,0))
     line(c,'Crane',[mast(head),crane],.017,METAL)
     line(c,'Backstay',[crane,(0,-3.82,top(0,-3.82))],.0045,METAL)
-    spread=LOW+RIG['lower_shroud']/1000
-    for sign in (-1,1):
-        x,y=EST['chainplates']
-        base=V((sign*x,y,top(x,y)))
+    spread=LOW+RIG['lower_shroud']/1000*cos(RAKE)
+    lower=mast(spread-EST['spreader_above_lower']*cos(RAKE))
+    for sign,side in [(-1,'Port'),(1,'Starboard')]:
+        x,y=sign*EST['chainplate_x'],EST['chainplate_y_forward']
+        forward=fitting(x,y)
+        aft=fitting(x,y-EST['chainplate_spacing'])
         end=mast(spread)+V((sign*EST['spreader_span_half'],-EST['spreader_sweep'],.048))
-        line(c,'Spreader',[mast(spread),end],.018,METAL)
-        for name,path in [('Cap shroud',[base,end,mast(HOUNDS)]),('Lower shroud',[base+V((0,-.12,0)),mast(spread)])]:
-            line(c,name,path,.0045,METAL)
-            line(c,'Turnbuckle',[path[0],path[0]+(path[1]-path[0]).normalized()*.18],.012,DARK)
+        line(c,f'Spreader | {side}',[mast(spread),end],.018,METAL)
+        for kind,start,other,path in [('Cap',forward,aft,[end,mast(HOUNDS)]),('Lower',aft,forward,[lower])]:
+            switched_line(c,control,f'{kind} shroud | {side}',[start,*path],[other,*path],.0045,METAL)
+            switched_line(c,control,f'{kind} turnbuckle | {side}',
+                          adjuster(start,path[0]),adjuster(other,path[0]),.012,DARK)
         line(c,'Halyard',[mast(HIGH if sign>0 else HOUNDS)+V((sign*.05,0,0)),
                            mast(STEP)+V((sign*.065,0,.015)),(sign*.34,-.61,1.053)],.005,RED if sign>0 else TEAL)
     return tack,stay
@@ -313,12 +347,12 @@ def kite(scene,top):
     eye=mast(LOW+.95)+V((0,.058,0))
     pole=eye+V((-.82,.572,0)).normalized()*(PLAN['pole_max']/1000)
     other=V((-pole.x,pole.y,pole.z))
-    head=mast(HOUNDS+.15)+V((0,.108,0))
+    head=mast(HOUNDS+.09)+V((0,.108,0))
     line(c,'Spinnaker pole',[eye,pole],.028,METAL)
     line(c,'Pole end',[pole,pole.lerp(eye,.037)],.035,GOLD)
     line(c,'Pole lift',[mast(5.04),pole],.005,DARK)
     line(c,'Downhaul',[pole,(0,2.04,top(0,2.04))],.005,RED)
-    line(c,'Kite halyard',[mast(HOUNDS+.15),head],.006,RED)
+    line(c,'Kite halyard',[mast(HOUNDS+.09),head],.006,RED)
     for corner in (pole,other):
         sign=1 if corner.x>0 else -1
         lead=[(1.11,.06,.70)] if sign>0 else []
@@ -396,7 +430,7 @@ def build():
 
 
 if __name__=='__main__':
-    path=HERE/'International-H-Boat.blend'
+    path=HERE/'International-H-Boat-Rig.blend'
     if path.exists():
         raise FileExistsError(path)
     build()
